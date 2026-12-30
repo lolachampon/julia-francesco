@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" role="img" aria-label="Dessin du Duomo de Ronciglione">
+  <defs>
+    <filter id="ink" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="wash" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="8" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".6"/></filter>
+  </defs>
+  <!-- lavis -->
+  <g filter="url(#wash)" fill="#7a2a30" stroke="none">
+    <path d="M86 96Q120 52 154 96Z" opacity=".22"/>
+    <path d="M60 140H180V236H60Z" opacity=".12"/>
+    <path d="M60 140L120 104L180 140Z" opacity=".2"/>
+    <path d="M178 66H206V236H178Z" opacity=".16"/>
+    <path d="M108 236V196Q120 180 132 196V236Z" opacity=".35"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#7a2a30" stroke-linecap="round" stroke-linejoin="round">
+    <!-- coupole et lanterne -->
+    <path d="M84 98Q86 58 120 52Q154 58 156 98" stroke-width="2.4"/>
+    <path d="M80 98H160M82 102H158" stroke-width="1.8"/>
+    <path d="M98 97Q100 70 120 62M142 97Q140 70 120 62M120 52V97" stroke-width="1.1"/>
+    <path d="M112 52V40H128V52M110 40H130M114 40Q120 30 126 40M120 30V20M116 24H124" stroke-width="1.6"/>
+    <!-- façade -->
+    <path d="M60 236V140M180 236V140M52 236H188" stroke-width="2.4"/>
+    <path d="M54 140L120 100L186 140Z" stroke-width="2.2"/>
+    <path d="M68 136L120 106L172 136" stroke-width="1.1"/>
+    <circle cx="120" cy="124" r="8" stroke-width="1.5"/>
+    <path d="M58 146H182M58 150H182" stroke-width="1.5"/>
+    <path d="M72 150V232M80 150V232M160 150V232M168 150V232" stroke-width="1.3"/>
+    <path d="M68 150h16M156 150h16M68 232h16M156 232h16" stroke-width="1.3"/>
+    <!-- porte et fenêtres -->
+    <path d="M106 236V194Q120 176 134 194V236M120 184V236" stroke-width="1.8"/>
+    <path d="M100 196Q120 168 140 196" stroke-width="1.1"/>
+    <path d="M92 176V160Q96 154 100 160V176ZM140 176V160Q144 154 148 160V176Z" stroke-width="1.3"/>
+    <path d="M90 206V194Q94 188 98 194V206ZM142 206V194Q146 188 150 194V206Z" stroke-width="1.2"/>
+    <path d="M100 236v-6h40v6M96 242h48" stroke-width="1.4"/>
+    <!-- clocher -->
+    <path d="M178 236V66H206V236" stroke-width="2.2"/>
+    <path d="M176 66H208M176 70H208M178 118H206M178 164H206" stroke-width="1.4"/>
+    <path d="M184 112V86Q192 76 200 86V112M192 80V112" stroke-width="1.5"/>
+    <path d="M186 156V136Q192 128 198 136V156" stroke-width="1.3"/>
+    <path d="M180 66L192 42L204 66M192 42V30M188 34h8" stroke-width="1.8"/>
+    <circle cx="192" cy="196" r="6" stroke-width="1.2"/>
+    <!-- arbres et sol -->
+    <path d="M30 236Q24 200 32 168Q42 200 36 236ZM33 236V176" stroke-width="1.3"/>
+    <path d="M218 236Q212 206 220 180Q228 206 222 236ZM221 236V188" stroke-width="1.3"/>
+    <path d="M16 244Q120 238 226 244" stroke-width="1.4"/>
+  </g>
+</svg>
