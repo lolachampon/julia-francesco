@@ -228,23 +228,26 @@ laces.forEach(l=>{drawLace(l);ro.observe(l)});
 /* ---------- Musique (Via con me) : bouton pour activer / couper le son ---------- */
 (function(){
   const a=$('#music'),b=$('#musBtn');if(!a||!b)return;
-  let want=localStorage.getItem('musique2')!=='off';   // musique active par défaut
+  let want=true;   // musique active à chaque ouverture du site ; elle ne se coupe que si on appuie sur le bouton
+  const GEST=['pointerdown','pointerup','touchend','click','keydown'],disarm=()=>GEST.forEach(t=>removeEventListener(t,first,true)),arm=()=>GEST.forEach(t=>addEventListener(t,first,true));
   fetch(a.getAttribute('src'),{method:'HEAD'}).then(r=>{if(r.ok)b.hidden=false}).catch(()=>{});
   function show(){const on=!a.paused||(want&&!started);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Couper la musique':'Activer la musique')}
   let started=false;
   function play(){started=true;a.volume=.55;const p=a.play();if(p&&p.catch)p.catch(()=>{});}
   a.addEventListener('play',show);a.addEventListener('pause',show);
-  b.addEventListener('click',()=>{removeEventListener('pointerdown',first);if(a.paused&&!(want&&!started)){want=true;localStorage.setItem('musique2','on');play()}else{want=false;started=true;localStorage.setItem('musique2','off');a.pause();show()}});
+  b.addEventListener('click',()=>{disarm();if(a.paused&&!(want&&!started)){want=true;play()}else{want=false;started=true;a.pause();show()}});
   // la musique démarre avec l'intro (le clic sur « Open the door »), ou au premier geste sur la page
   // elle s'arrête doucement quand la page de l'invitation apparaît (le bouton permet de la remettre)
-  function stop(){removeEventListener('pointerdown',first);want=false;started=true;if(a.paused){show();return}
+  function stop(){disarm();want=false;started=true;if(a.paused){show();return}
     const v0=a.volume,t0=performance.now();(function f(now){const u=Math.min(1,(now-t0)/1400);a.volume=v0*(1-u);if(u<1)requestAnimationFrame(f);else{a.pause();a.volume=.55;show()}})(t0)}
   window.MUSIC={start(){if(want)play()},stop};
   show();
   // si le navigateur l'autorise, elle démarre dès l'ouverture de la page
-  if(want){const p=a.play();if(p&&p.then)p.then(()=>{started=true;a.volume=.55;removeEventListener('pointerdown',first)}).catch(()=>{});}
-  const first=e=>{if(b.contains(e.target))return;removeEventListener('pointerdown',first);if(want&&a.paused)play()};
-  addEventListener('pointerdown',first);
+  if(want){const p=a.play();if(p&&p.then)p.then(()=>{started=true;a.volume=.55;disarm()}).catch(()=>{});}
+  // les navigateurs n'autorisent le son qu'après un premier geste : on le lance au tout premier toucher, clic ou touche
+  function first(e){if(b.contains(e.target))return;if(!want||!a.paused){disarm();return}
+    started=true;a.volume=.55;const p=a.play();if(p&&p.then)p.then(disarm).catch(()=>{});else disarm()}
+  arm();
 })();
 
 /* ---------- Apparitions ---------- */
