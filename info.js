@@ -51,7 +51,7 @@ $('#planLink').href='https://maps.app.goo.gl/eeBUCXfponsiWUC47';   // position G
 $$('.js-deadline').forEach(e=>e.textContent=CONFIG.deadline);
 
 /* photos des logements : photos/loger-1.jpg, loger-2.jpg… (ou s.photo) */
-$('#stays').innerHTML=CONFIG.stays.map((s,i)=>`<article class="stay2 rv">
+if($('#stays'))$('#stays').innerHTML=CONFIG.stays.map((s,i)=>`<article class="stay2 rv">
   <div class="lace sp" data-b="9"><img src="${s.photo||`photos/loger-${i+1}.jpg`}" alt="${s.name}" loading="lazy"></div>
   <div class="k">${s.kind} · ${s.dist}</div><h3>${s.name}</h3><p>${s.text}</p>
   <div class="pr"><span></span><a href="${s.link}" target="_blank" rel="noopener">Réserver</a></div></article>`).join('');

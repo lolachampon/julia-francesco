@@ -580,3 +580,11 @@ html.rs,html.rs body{overflow:hidden}
 #form .g .ck span{line-height:1.4}
 #form .g .g-all-w>label{display:block;font-size:14px;font-style:italic}
 #form .g .g-all-w>label>textarea{font-style:normal}
+/* où dormir : liste des hébergements */
+.acc .st-h{margin:22px 0 8px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.acc .st-list{list-style:none;margin:0;padding:0}
+.acc .st-list li{padding:9px 0;border-bottom:1px solid rgba(122,42,48,.18);line-height:1.35}
+.acc .st-list li:last-child{border-bottom:0}
+.acc .st-list b{font-weight:600}
+.acc .st-list .st-k{font-style:italic;opacity:.85}
+.acc .st-list .st-d{display:block;font-size:.88em;font-style:italic;opacity:.75}
