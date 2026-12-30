@@ -40,7 +40,7 @@ const CONFIG={
     ["Contact","Une question ? Écrivez-nous ou appelez-nous, nous répondons vite.","phone"]
   ],
 
-  rsvp:{whatsapp:"", email:""}   // ex : whatsapp:"33612345678", email:"nous@exemple.com"
+  rsvp:{whatsapp:"", email:"", sheet:"https://script.google.com/macros/s/AKfycbyBIUoL4Pa1ZI2CfEtEBlhRutfbjP4HaWUK4AmvlTJ-IqGzGD65bUWwqCtUwBleqQWa/exec"}   // sheet : lien du script Google Sheet (se termine par /exec)   // ex : whatsapp:"33612345678", email:"nous@exemple.com"
 };
 
 (function(){
@@ -293,8 +293,34 @@ function buildMsg(){
 function valid(){const f=$('#form');if(!f.checkValidity()){f.reportValidity();return false}return true}
 if(whatsapp)send.insertAdjacentHTML('beforeend','<button class="ip-btn" type="button" data-go="wa">Envoyer par WhatsApp</button>');
 if(email)send.insertAdjacentHTML('beforeend','<button class="ip-btn" type="button" data-go="mail">Envoyer par e-mail</button>');
-if(!whatsapp&&!email)send.innerHTML='<button class="ip-btn" type="submit">Envoyer</button>';
-$('#form').addEventListener('submit',e=>{e.preventDefault();if(!valid())return;note.textContent='À renseigner dans CONFIG.rsvp (WhatsApp ou e-mail). Message prêt : '+buildMsg().replace(/\n/g,' · ')});
+const LANG='fr',TXT={"send": "Envoyer", "sending": "Envoi en cours…", "noconf": "Le formulaire n’est pas encore relié au tableau des réponses.", "thanks": "Merci, votre réponse a bien été enregistrée&nbsp;!", "thanks2": "Nous avons hâte de vous retrouver en Italie.", "fail": "L’envoi n’a pas abouti. Vérifiez votre connexion internet puis appuyez à nouveau sur « Envoyer »."};
+/* envoi des réponses dans le Google Sheet (CONFIG.rsvp.sheet) : on n'affiche « merci » que si le Sheet a confirmé l'enregistrement */
+const SHEET=CONFIG.rsvp.sheet;
+const newId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+let RID=newId();
+function collect(){
+  const v=nm=>((document.querySelector(`input[name=${nm}]:checked`)||{}).value||'');
+  const yn=x=>x==='non'||x==='no'?'non':x?'oui':'';
+  return {id:RID,lang:LANG,sam:yn(v('sam')),dim:yn(v('dim')),msg:$('#msg').value.trim(),
+    guests:[...gWrap.querySelectorAll('.g')].map(g=>{const q=c=>g.querySelector(c),kind=q('.g-kind:checked').value,all=q('.g-all:checked').value==='oui';
+      return {name:q('.g-name').value.trim(),kind:kind==='enfant'?'enfant':'adulte',age:kind==='enfant'?q('.g-age').value:'',
+        agneau:q('.g-agneau').checked,truffe:q('.g-truffe').checked,all,allT:all?q('.g-all-t').value.trim():'',traces:all&&q('.g-traces').checked}})};
+}
+if(!whatsapp&&!email)send.innerHTML=`<button class="ip-btn" type="submit">${TXT.send}</button>`;
+$('#form').addEventListener('submit',async e=>{e.preventDefault();if(!valid())return;
+  if(!SHEET){note.textContent=TXT.noconf;return}
+  const btn=send.querySelector('button[type=submit]');btn.disabled=true;btn.textContent=TXT.sending;note.textContent='';
+  const data=JSON.stringify(collect());
+  for(let i=0;i<4;i++){
+    try{const r=await fetch(SHEET,{method:'POST',body:data});const j=await r.json();
+      if(j&&j.ok){RID=newId();const f=$("#form");f.hidden=true;f.style.display="none";
+        f.insertAdjacentHTML('afterend',`<div class="rs-done" role="status"><p>${TXT.thanks}</p><p class="rs-done-s">${TXT.thanks2}</p></div>`);
+        $('.rs-done').scrollIntoView({block:'center',behavior:'smooth'});return}}catch(_){}
+    await new Promise(r=>setTimeout(r,1500*(i+1)));
+  }
+  btn.disabled=false;btn.textContent=TXT.send;note.textContent=TXT.fail;
+});
+
 send.addEventListener('click',e=>{
   const go=e.target.dataset.go;if(!go)return;if(!valid())return;
   const m=encodeURIComponent(buildMsg());
