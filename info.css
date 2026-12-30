@@ -572,3 +572,11 @@ html.rs,html.rs body{overflow:hidden}
 .rs-done{margin:34px auto 10px;max-width:460px;text-align:center}
 .rs-done p{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,5.4vw,28px);line-height:1.3;margin:0 0 10px}
 .rs-done .rs-done-s{font-size:clamp(17px,4.2vw,20px);font-style:italic;opacity:.85}
+/* fiche invité : l'âge et les allergies ne s'affichent que si on coche « Enfant » / « Oui » */
+#form .g [hidden]{display:none!important}
+/* cases à cocher (agneau, truffe, traces) : la case reste collée à son texte */
+#form .g .ck label{display:inline-flex;align-items:flex-start;gap:10px;width:auto}
+#form .g .ck label>input{display:inline-block;flex:none;width:17px;height:17px;margin:3px 0 0;padding:0}
+#form .g .ck span{line-height:1.4}
+#form .g .g-all-w>label{display:block;font-size:14px;font-style:italic}
+#form .g .g-all-w>label>textarea{font-style:normal}
