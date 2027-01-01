@@ -588,3 +588,6 @@ html.rs,html.rs body{overflow:hidden}
 .acc .st-list b{font-weight:600}
 .acc .st-list .st-k{font-style:italic;opacity:.85}
 .acc .st-list .st-d{display:block;font-size:.88em;font-style:italic;opacity:.75}
+
+/* IBAN : jamais affiché comme un lien (détection automatique des numéros sur téléphone) */
+.gift-card dd a,a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important;letter-spacing:inherit!important;pointer-events:none}
