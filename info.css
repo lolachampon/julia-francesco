@@ -601,3 +601,7 @@ html.rs,html.rs body{overflow:hidden}
 .mono2{box-sizing:border-box;position:relative}
 .mono2 svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;overflow:visible}
 .mono2 svg text{font-family:var(--ip-script);font-size:14px;fill:var(--ip-ink)}
+
+/* intro : petit signe d'attente pendant que la vidéo finit de se charger */
+#intro.wait::after{content:"";position:absolute;left:50%;bottom:34px;width:26px;height:26px;margin-left:-13px;border-radius:50%;border:1.5px solid rgba(122,42,48,.25);border-top-color:#7a2a30;animation:iwait 1s linear infinite;z-index:5;pointer-events:none}
+@keyframes iwait{to{transform:rotate(360deg)}}

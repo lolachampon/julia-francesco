@@ -53,7 +53,7 @@ html.lock,html.lock body{overflow:hidden;height:100%}
 #iskip{right:72px;bottom:24px}
 @media(prefers-reduced-motion:reduce){.ihint{animation:none}}
 </style>
-<link rel="stylesheet" href="info.css?v=65">
+<link rel="stylesheet" href="info.css?v=66">
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="Invitation au mariage de Julia et Francesco" hidden>
@@ -584,13 +584,24 @@ html.lock,html.lock body{overflow:hidden;height:100%}
   function end(){if(ended)return;ended=true;upd(1e4);setTimeout(leave,2800)}
   v.addEventListener('ended',end);
   v.addEventListener('seeked',()=>upd(v.currentTime));
+  // la vidéo ne part que lorsqu'elle est assez chargée pour ne pas saccader
+  const T0=performance.now();
+  // (sur téléphone, le chargement d'avance ne commence qu'une fois la lecture demandée : on la lance et on l'arrête aussitôt, sur la première image)
+  (function(){const p=v.play();if(p&&p.then)p.then(()=>{if(!started){v.pause();if(v.currentTime>0)v.currentTime=0}}).catch(()=>{})})();
+  function ahead(){const b=v.buffered;for(let i=0;i<b.length;i++)if(b.start(i)<=.1)return b.end(i);return 0}
+  function enough(){
+    const d=v.duration||31,a=ahead();if(a>=d-.5)return true;if(v.readyState<3||a<8)return false;
+    const rate=a/((performance.now()-T0)/1000);          // secondes de vidéo reçues par seconde
+    return rate>=1.35||a>=14;
+  }
+  function ready(){return new Promise(r=>{const t=performance.now();(function look(){if(enough()||performance.now()-t>10000){intro.classList.remove('wait');r()}else{intro.classList.add('wait');setTimeout(look,100)}})()})}
   function start(){
     if(started){if(ended)leave();return}
     started=true;intro.classList.add('play');if(window.MUSIC)MUSIC.start();
     const go=()=>{const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{upd(24);ended=true;setTimeout(leave,3500)});
       if('requestVideoFrameCallback' in v)v.requestVideoFrameCallback(vloop);else requestAnimationFrame(loop)};
     // les écritures doivent être chargées avant que les textes apparaissent
-    Promise.race([Promise.all([document.fonts.load("70px 'WindSong'"),document.fonts.load("500 40px 'Cormorant Infant'")]),new Promise(r=>setTimeout(r,1200))]).then(go,go);
+    Promise.race([Promise.all([document.fonts.load("70px 'WindSong'"),document.fonts.load("500 40px 'Cormorant Infant'")]),new Promise(r=>setTimeout(r,1200))]).catch(()=>{}).then(ready).then(()=>{if(!left)go()});
   }
   $('ibtn').addEventListener('click',start);
   $('iskip').addEventListener('click',e=>{e.stopPropagation();leave()});
