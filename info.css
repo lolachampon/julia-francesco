@@ -596,3 +596,8 @@ html.rs,html.rs body{overflow:hidden}
 .sq-n1,.sq-n2{padding:.4em}
 .sq-n1{margin:-.4em -.4em calc(-8cqw - .4em) calc(4.5cqw - .4em)}
 .sq-n2{margin:calc(-6cqw - .4em) calc(1cqw - .4em) -.4em -.4em}
+
+/* monogramme du pied de page : J et F sur la même ligne, le dessin des deux lettres centré dans l'ovale */
+.mono2{box-sizing:border-box;position:relative}
+.mono2 svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;overflow:visible}
+.mono2 svg text{font-family:var(--ip-script);font-size:14px;fill:var(--ip-ink)}
