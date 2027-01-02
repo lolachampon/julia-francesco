@@ -591,3 +591,8 @@ html.rs,html.rs body{overflow:hidden}
 
 /* IBAN : jamais affiché comme un lien (détection automatique des numéros sur téléphone) */
 .gift-card dd a,a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important;letter-spacing:inherit!important;pointer-events:none}
+
+/* prénoms sur la photo : cadre plus large que les lettres (Safari iPhone rognait la boucle du J) ; les marges négatives gardent la mise en page */
+.sq-n1,.sq-n2{padding:.4em}
+.sq-n1{margin:-.4em -.4em calc(-8cqw - .4em) calc(4.5cqw - .4em)}
+.sq-n2{margin:calc(-6cqw - .4em) calc(1cqw - .4em) -.4em -.4em}
